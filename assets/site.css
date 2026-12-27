@@ -674,3 +674,8 @@ h2.big{font-size:clamp(36px,4.6vw,64px)}
   .route-flow li:not(:last-child):after{top:auto;bottom:-5px;right:auto;left:7px;transform:rotate(135deg)}
   .route-name{font-size:18px}
 }
+
+/* ---------- Contact us: company name and address removed, text balanced beside the form (27 Dec 2026) ---------- */
+#contact .contact-grid{align-items:center}
+#contact .contact-grid > div:first-child .copy{margin-bottom:0}
+@media (max-width:900px){#contact .contact-grid{align-items:start}}
