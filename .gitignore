@@ -1,0 +1,6 @@
+# Local development only: never commit secrets or private data
+.env
+.env.*
+.local-store/
+node_modules/
+.vercel/

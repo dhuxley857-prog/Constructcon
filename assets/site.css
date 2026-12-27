@@ -364,10 +364,6 @@ h2.big{font-size:clamp(36px,4.6vw,64px)}
 .footer-wordmark{padding:18px 0 44px;line-height:0}
 .footer-wordmark svg,.footer-wordmark img{display:block;width:min(1240px,calc(100% - 80px));height:auto;margin:0 auto}
 
-/* WhatsApp */
-.wa{position:fixed;right:22px;bottom:22px;width:58px;height:58px;border-radius:50%;background:#25D366;display:grid;place-items:center;z-index:40;box-shadow:0 8px 24px rgba(0,0,0,.28);transition:transform .2s}
-.wa:hover{transform:translateY(-2px) scale(1.03)}
-.wa svg{width:32px;height:32px;fill:#fff;display:block}
 
 /* ---------- Responsive ---------- */
 @media (max-width:1080px){
@@ -430,7 +426,6 @@ h2.big{font-size:clamp(36px,4.6vw,64px)}
   .wp-footer-brand-hearthwell img{height:40px}
   .wp-footer-portfolio img{height:88px}
   .btn{padding:14px 24px}
-  .wa{width:52px;height:52px;right:16px;bottom:16px}
   .q-list li:nth-child(1){margin-left:18%}
   .q-list li:nth-child(2){margin-left:6%}
 }
@@ -456,13 +451,13 @@ h2.big{font-size:clamp(36px,4.6vw,64px)}
 
 /* ---------- Navy and gold: hero questions, founder portrait, client strip (27 Dec 2026) ---------- */
 .client{color:var(--ink-2)}
-.hero-home{display:flex;flex-direction:column;min-height:calc(100vh - 86px);min-height:calc(100svh - 86px);padding:64px 0 0}
+.hero-home{display:flex;flex-direction:column;padding:64px 0 0}
 .hero-home .hero-grid{grid-template-columns:minmax(0,1fr)}
 .hero-home h1{font-size:clamp(48px,7.2vw,104px);font-weight:700;letter-spacing:-.025em;line-height:1;max-width:1180px;margin:0 0 28px}
 .hero-home .kicker{font-size:15px;margin:0 0 22px}
 .hero-home .lead{font-size:clamp(20px,1.7vw,24px)}
 .hero-home .sub{font-size:18px;color:var(--on-dark-2);max-width:760px;line-height:1.55}
-.questions{position:relative;z-index:2;margin-top:auto;padding:56px 0 72px}
+.questions{position:relative;z-index:2;margin-top:0;padding:56px 0 72px}
 .q-row{list-style:none;margin:0;padding:0;display:flex;justify-content:space-between;gap:32px}
 .q-row li{margin:0}
 .q-row a{position:relative;display:inline-block;font-size:clamp(24px,2.3vw,32px);font-weight:500;color:var(--on-dark);text-decoration:none;padding-bottom:14px;line-height:1.2}
@@ -497,7 +492,7 @@ h2.big{font-size:clamp(36px,4.6vw,64px)}
   .client-logo-humo img{height:70px}
 }
 @media (max-width:900px){
-  .hero-home{min-height:calc(100vh - 74px);min-height:calc(100svh - 74px);padding:44px 0 0}
+  .hero-home{padding:44px 0 0}
   .hero-home h1{margin-bottom:22px}
   .questions{margin-top:44px;padding:0 0 48px}
   .q-row{flex-direction:column;align-items:flex-start;gap:22px}
@@ -636,4 +631,46 @@ h2.big{font-size:clamp(36px,4.6vw,64px)}
   .approach-stages{grid-template-columns:1fr;gap:10px}
   .approach-stages li{display:grid;grid-template-columns:36px 1fr;gap:12px;padding:14px 16px}
   .approach-stages h3{font-size:18px}
+}
+
+/* ---------- Contact us enquiry form (27 Dec 2026) ---------- */
+.contact-company{margin:28px 0 0;color:var(--ink-2);font-size:15px;line-height:1.7}
+.contact-form{display:grid;gap:18px}
+.cf-row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.cf-field{display:grid;gap:8px}
+.cf-field label{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
+.cf-field label span{font-weight:400;letter-spacing:.06em;text-transform:none}
+.cf-field input,.cf-field textarea{width:100%;box-sizing:border-box;font:inherit;font-size:17px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:0;padding:13px 14px}
+.cf-field textarea{resize:vertical;min-height:140px}
+.cf-field input:focus,.cf-field textarea:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold)}
+.cf-hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.cf-privacy{margin:0;font-size:14px;color:var(--ink-2)}
+.cf-privacy a{color:var(--ink)}
+.cf-actions{display:flex;flex-wrap:wrap;align-items:center;gap:18px}
+.cf-actions button{border:0;cursor:pointer;font:inherit}
+.cf-actions button[disabled]{opacity:.6;cursor:default}
+.cf-status{margin:0;font-size:15px;color:var(--ink)}
+.cf-status.error{color:#8B1E2D}
+@media (max-width:640px){.cf-row{grid-template-columns:1fr}}
+
+/* ---------- Case study visual: supply chain route UK, Germany, China, Vietnam (27 Dec 2026) ---------- */
+.feature .art{display:flex;flex-direction:column;justify-content:center;gap:44px;padding:48px 44px 40px;background:radial-gradient(ellipse at 80% 15%,#16294A 0,#0C1A30 60%,#09142A 100%)}
+.route-flow{position:relative;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.route-flow:before{content:"";position:absolute;left:12.5%;right:12.5%;top:11px;height:2px;background:linear-gradient(90deg,#C2A46B,rgba(194,164,107,.55))}
+.route-flow li{position:relative;display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center;min-width:0}
+.route-flow li:not(:last-child):after{content:"";position:absolute;top:6px;right:-6px;width:10px;height:10px;border-top:2px solid #C2A46B;border-right:2px solid #C2A46B;transform:rotate(45deg)}
+.route-dot{position:relative;z-index:1;width:24px;height:24px;border-radius:50%;border:2px solid #C2A46B;background:#0C1A30;box-sizing:border-box}
+.route-dot:after{content:"";position:absolute;inset:5px;border-radius:50%;background:#C2A46B}
+.route-name{color:#F5F0E6;font-size:clamp(15px,1.3vw,19px);font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.feature .art .art-label{position:static;align-self:center;color:#C2A46B;font-size:13px;font-weight:500;letter-spacing:.16em;padding-top:18px;border-top:1px solid rgba(194,164,107,.3);width:100%;text-align:center}
+@media (max-width:900px){
+  .feature .art{min-height:0;padding:40px 28px 32px;gap:32px}
+}
+@media (max-width:560px){
+  .feature .art{padding:36px 26px 30px;gap:28px;align-items:stretch}
+  .route-flow{grid-template-columns:1fr;gap:0;max-width:320px;width:100%;margin:0 auto}
+  .route-flow:before{left:11px;right:auto;top:12px;bottom:12px;width:2px;height:auto;background:linear-gradient(180deg,#C2A46B,rgba(194,164,107,.55))}
+  .route-flow li{flex-direction:row;align-items:center;gap:20px;text-align:left;padding:12px 0}
+  .route-flow li:not(:last-child):after{top:auto;bottom:-5px;right:auto;left:7px;transform:rotate(135deg)}
+  .route-name{font-size:18px}
 }
