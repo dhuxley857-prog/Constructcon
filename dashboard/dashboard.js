@@ -97,12 +97,12 @@
       '</div>';
     html += '<div class="dash-section"><h2>By business</h2><div class="dash-table-wrap"><table class="dash-table"><thead><tr><th>Business</th><th>Status</th><th class="num">Visits, all time</th><th class="num">Visits, last 30 days</th><th class="num">Income recorded</th></tr></thead><tbody>';
     var a = d.constructCon.analytics, js = d.constructCon.jobSummary;
-    html += '<tr><td>Construct Con Direct</td><td><span class="dash-status' + (a.storeConnected ? ' ok' : '') + '">' + (a.storeConnected ? 'Connected' : 'Storage not connected') + '</span></td><td class="num">' + (a.storeConnected && a.totalVisits ? num.format(a.totalVisits) : '—') + '</td><td class="num">' + (a.storeConnected && a.last30Days ? num.format(a.last30Days) : '—') + '</td><td class="num">' + (js.paidGbp ? gbp.format(js.paidGbp) : '—') + '</td></tr>';
+    html += '<tr><td>Construct Con Direct</td><td><span class="dash-status' + (a.storeConnected ? ' ok' : '') + '">' + (a.storeConnected ? 'Connected' : 'Storage not connected') + '</span></td><td class="num">' + (a.storeConnected && a.totalVisits ? num.format(a.totalVisits) : 'None') + '</td><td class="num">' + (a.storeConnected && a.last30Days ? num.format(a.last30Days) : 'None') + '</td><td class="num">' + (js.paidGbp ? gbp.format(js.paidGbp) : 'None') + '</td></tr>';
     d.brands.forEach(function (b) {
       html += '<tr><td>' + esc(b.name) + '</td><td><span class="dash-status' + (b.connected ? ' ok' : '') + '">' + esc(b.connected ? 'Connected' : (b.configured ? 'Unavailable' : 'Not connected')) + '</span></td>' +
-        '<td class="num">' + (b.connected && b.analytics.totalVisits ? num.format(b.analytics.totalVisits) : '—') + '</td>' +
-        '<td class="num">' + (b.connected && b.analytics.last30Days ? num.format(b.analytics.last30Days) : '—') + '</td>' +
-        '<td class="num">' + (b.connected && b.sales.grossGbp ? gbp.format(b.sales.grossGbp) : '—') + '</td></tr>';
+        '<td class="num">' + (b.connected && b.analytics.totalVisits ? num.format(b.analytics.totalVisits) : 'None') + '</td>' +
+        '<td class="num">' + (b.connected && b.analytics.last30Days ? num.format(b.analytics.last30Days) : 'None') + '</td>' +
+        '<td class="num">' + (b.connected && b.sales.grossGbp ? gbp.format(b.sales.grossGbp) : 'None') + '</td></tr>';
     });
     html += '</tbody></table></div><p class="dash-note" style="margin-top:12px">Income recorded is consultancy income marked as paid for Construct Con Direct, and sales recorded in each brand\'s own Owner dashboard. A dash means there is no figure to show.</p></div>';
     html += '<div class="dash-grid k3">' +
@@ -159,7 +159,7 @@
       html += '<div class="dash-table-wrap"><table class="dash-table"><thead><tr><th>Received</th><th>Name</th><th>Email</th><th>Company</th><th>Message</th><th>Status</th><th></th></tr></thead><tbody>' +
         q.map(function (x) {
           var read = x.status === 'Read';
-          return '<tr' + (read ? '' : ' class="dash-enquiry-new"') + '><td>' + fmtDateTime(x.receivedAt) + '</td><td>' + esc(x.name) + '</td><td><a href="mailto:' + esc(x.email) + '">' + esc(x.email) + '</a></td><td>' + (x.company ? esc(x.company) : '—') + '</td><td class="dash-enquiry-msg">' + esc(x.message).replace(/\n/g, '<br>') + '</td><td>' + (read ? 'Read' : '<strong>New</strong>') + '</td><td class="dash-row-actions"><button type="button" class="dash-btn dash-btn-light" data-enq-status="' + esc(x.id) + '" data-status="' + (read ? 'New' : 'Read') + '">' + (read ? 'Mark as new' : 'Mark as read') + '</button> <button type="button" class="dash-btn dash-btn-danger" data-enq-delete="' + esc(x.id) + '">Delete</button></td></tr>';
+          return '<tr' + (read ? '' : ' class="dash-enquiry-new"') + '><td>' + fmtDateTime(x.receivedAt) + '</td><td>' + esc(x.name) + '</td><td><a href="mailto:' + esc(x.email) + '">' + esc(x.email) + '</a></td><td>' + (x.company ? esc(x.company) : 'None') + '</td><td class="dash-enquiry-msg">' + esc(x.message).replace(/\n/g, '<br>') + '</td><td>' + (read ? 'Read' : '<strong>New</strong>') + '</td><td class="dash-row-actions"><button type="button" class="dash-btn dash-btn-light" data-enq-status="' + esc(x.id) + '" data-status="' + (read ? 'New' : 'Read') + '">' + (read ? 'Mark as new' : 'Mark as read') + '</button> <button type="button" class="dash-btn dash-btn-danger" data-enq-delete="' + esc(x.id) + '">Delete</button></td></tr>';
         }).join('') + '</tbody></table></div>';
     }
     html += '</div>';
