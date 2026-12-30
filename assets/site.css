@@ -219,32 +219,6 @@ h2.big{font-size:clamp(36px,4.6vw,64px)}
 .feature .art svg{position:absolute;inset:0;width:100%;height:100%}
 .feature .art-label{position:absolute;left:8%;bottom:8%;font-size:14px;letter-spacing:.1em;color:var(--on-dark)}
 
-/* Well Portfolio */
-.wp-section{background:var(--white);padding:104px 0}
-.wp-head{display:grid;grid-template-columns:minmax(0,.55fr) minmax(0,1.45fr);gap:60px;align-items:center;margin-bottom:54px}
-.wp-logo{display:block;width:100%;max-width:250px;height:auto}
-.wp-story p{font-size:19px;font-weight:300;line-height:1.7;color:var(--ink-2);margin:0 0 18px}
-.wp-story p:last-child{margin:0}
-.wp-story strong{font-weight:700}
-.b-fernwell{color:#0086A8}
-.b-rightswell{color:#0B192E}
-.b-classwell{color:#C8431A}
-.b-hearthwell{color:#8B1E2D}
-.wp-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.wp-card{display:flex;flex-direction:column;background:var(--grey);border-radius:var(--radius);padding:28px 26px 26px;text-decoration:none;border-top:5px solid transparent;transition:transform .18s}
-.wp-card:hover{transform:translateY(-3px)}
-.wp-card-fernwell{border-top-color:#0086A8}
-.wp-card-rightswell{border-top-color:#0B192E}
-.wp-card-classwell{border-top-color:#C8431A}
-.wp-card-hearthwell{border-top-color:#8B1E2D}
-.wp-card-logo{height:92px;display:flex;align-items:center;justify-content:flex-start;margin-bottom:18px}
-.wp-card-logo img{max-height:92px;max-width:100%;width:auto;display:block}
-.wp-card-fernwell .wp-card-logo img,.wp-card-rightswell .wp-card-logo img{max-height:92px}
-.wp-pillar{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
-.wp-card h3{font-size:24px;margin:6px 0 4px}
-.wp-card .visit{margin-top:auto;padding-top:18px;font-weight:500;color:var(--ink)}
-.wp-trading{margin:34px 0 0;font-size:16px;color:var(--ink-2);font-weight:300}
-.wp-trading a{font-weight:500;color:var(--ink)}
 
 /* Contact */
 .contact{background:var(--white);padding:104px 0}
@@ -310,31 +284,6 @@ h2.big{font-size:clamp(36px,4.6vw,64px)}
 .details-box p{margin:0 0 6px}
 .details-box p:last-child{margin:0}
 
-/* Well Portfolio page */
-.wp-hero{background:radial-gradient(ellipse at 85% 20%,#16294A 0,#0C1A30 55%,#09142A 100%);color:var(--on-dark);padding:80px 0 88px}
-.wp-hero-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:64px;align-items:center}
-.wp-hero-media img{display:block;width:100%;max-width:440px;height:auto;border-radius:24px;margin:0 auto}
-.wp-hero h1{color:var(--on-dark);font-size:clamp(38px,4.8vw,66px);margin:0 0 24px}
-.wp-hero .wp-intro{font-size:19px;font-weight:300;line-height:1.7;color:var(--on-dark-2);margin:0 0 18px}
-.wp-hero .wp-intro strong{font-weight:700}
-.wp-hero .b-fernwell{color:#5CC8E0}
-.wp-hero .b-rightswell{color:#FFFFFF}
-.wp-hero .b-classwell{color:#FF9A72}
-.wp-hero .b-hearthwell{color:#F08A9B}
-.wp-nowrap{white-space:nowrap}
-.exp-panels{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:36px}
-.exp-panel{border-radius:var(--radius);padding:32px 30px}
-.exp-panel-build{background:var(--cyan-tint)}
-.exp-panel-edu{background:var(--pink-tint)}
-.exp-label{display:block;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);margin-bottom:12px}
-.exp-panel p{margin:0;color:var(--ink-2);font-weight:300;font-size:17px}
-.wp-page-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:40px}
-.wp-page-cards .wp-card{background:var(--white);border:1px solid var(--line);border-top:5px solid transparent}
-.wp-page-cards .wp-card-fernwell{border-top-color:#0086A8}
-.wp-page-cards .wp-card-rightswell{border-top-color:#0B192E}
-.wp-page-cards .wp-card-classwell{border-top-color:#C8431A}
-.wp-page-cards .wp-card-hearthwell{border-top-color:#8B1E2D}
-.wp-url{margin:0;color:var(--ink-2);font-size:15px;font-weight:300}
 .back-link{display:inline-block;margin-top:40px;font-weight:500;text-decoration:none;border-bottom:2px solid var(--gold)}
 
 /* ---------- Footer ---------- */
@@ -347,18 +296,6 @@ h2.big{font-size:clamp(36px,4.6vw,64px)}
 .footer-links{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .footer-links a{color:var(--on-dark);text-decoration:none;font-weight:400;font-size:16px}
 .footer-links a:hover{color:var(--cyan-btn)}
-.wp-footer{border-top:1px solid var(--line-dark);padding:40px 0;display:flex;align-items:center;gap:40px;flex-wrap:wrap}
-.wp-footer-portfolio{flex:0 0 auto;display:block}
-.wp-footer-portfolio img{display:block;height:104px;width:auto}
-.wp-footer-brand-row{display:flex;align-items:center;gap:28px;flex-wrap:wrap;flex:1}
-.wp-footer-brand{display:flex;align-items:center;justify-content:center;height:70px}
-.wp-footer-brand img{display:block;width:auto;max-width:170px}
-.wp-footer-brand-fernwell img{height:70px}
-.wp-footer-brand-rightswell img{height:62px}
-.wp-footer-brand-classwell img{height:50px}
-.wp-footer-brand-hearthwell img{height:48px}
-.wp-footer-about{margin-left:auto;margin-right:64px;color:var(--cyan-btn);font-weight:500;text-decoration:none;white-space:nowrap;border-bottom:1px solid transparent}
-.wp-footer-about:hover{border-bottom-color:var(--cyan-btn)}
 .company-details{border-top:1px solid var(--line-dark);padding:30px 0 34px;color:var(--on-dark-2);font-size:13.5px;font-weight:300;line-height:1.75}
 .company-details p{margin:0 0 4px}
 .footer-wordmark{padding:18px 0 44px;line-height:0}
@@ -368,7 +305,6 @@ h2.big{font-size:clamp(36px,4.6vw,64px)}
 /* ---------- Responsive ---------- */
 @media (max-width:1080px){
   .area-grid{grid-template-columns:repeat(2,1fr)}
-  .wp-cards,.wp-page-cards{grid-template-columns:repeat(2,1fr)}
   .footer-top{grid-template-columns:1fr 1fr}
   .hero-grid{gap:40px}
 }
@@ -391,8 +327,8 @@ h2.big{font-size:clamp(36px,4.6vw,64px)}
   .q-list li:nth-child(2){margin:0 0 0 14%}
   .q-list li:nth-child(3){margin:0 0 0 2%}
   .questions{margin-top:44px;padding-bottom:50px}
-  .split-head,.two-col,.contact-grid,.test-panel,.feature,.cta-band,.wp-head,.wp-hero-grid{grid-template-columns:1fr;gap:30px}
-  .section,.wp-section,.contact,.testimonial{padding:72px 0}
+  .split-head,.two-col,.contact-grid,.test-panel,.feature,.cta-band{grid-template-columns:1fr;gap:30px}
+  .section,.contact,.testimonial{padding:72px 0}
   .q-cards,.q-cards.two,.cards{grid-template-columns:1fr}
   .q-block{padding:56px 0}
   .test-panel{padding:30px 22px}
@@ -401,30 +337,19 @@ h2.big{font-size:clamp(36px,4.6vw,64px)}
   .cta-band{padding:36px 26px}
   .cta-band .btns{justify-content:flex-start}
   .route{grid-template-columns:1fr 1fr}
-  .exp-panels{grid-template-columns:1fr}
   .statement{padding:76px 0}
   .footer-top{grid-template-columns:1fr;gap:36px}
-  .wp-footer{gap:26px}
-  .wp-footer-about{margin-left:0}
   .clients .wrap{gap:20px}
   .client-list{justify-content:flex-start;gap:18px 34px}
   .page-hero{padding:64px 0 68px}
-  .wp-hero{padding:52px 0 60px}
 }
 @media (max-width:560px){
-  .area-grid,.wp-cards,.wp-page-cards{grid-template-columns:1fr}
+  .area-grid{grid-template-columns:1fr}
   .area{min-height:0}
   .area h3{padding-top:22px}
   .route{grid-template-columns:1fr}
   .step{grid-template-columns:56px 1fr}
   .contact-list li{grid-template-columns:1fr;gap:4px}
-  .wp-footer-brand-row{gap:22px}
-  .wp-footer-brand{height:58px}
-  .wp-footer-brand-fernwell img{height:58px}
-  .wp-footer-brand-rightswell img{height:52px}
-  .wp-footer-brand-classwell img{height:42px}
-  .wp-footer-brand-hearthwell img{height:40px}
-  .wp-footer-portfolio img{height:88px}
   .btn{padding:14px 24px}
   .q-list li:nth-child(1){margin-left:18%}
   .q-list li:nth-child(2){margin-left:6%}
@@ -579,34 +504,6 @@ h2.big{font-size:clamp(36px,4.6vw,64px)}
   .approach-stages p{font-size:15px}
 }
 
-/* ---------- Footer: four brand logos on one row on desktop (27 Dec 2026) ---------- */
-.wp-footer{gap:32px;flex-wrap:nowrap}
-.wp-footer-brand-row{flex-wrap:nowrap;gap:24px;justify-content:space-between;min-width:0}
-.wp-footer-brand{min-width:0;flex:0 1 auto}
-.wp-footer-brand img{max-width:100%}
-.wp-footer-about{margin-right:0;flex:0 0 auto}
-@media (max-width:1180px){
-  .wp-footer{flex-wrap:wrap}
-  .wp-footer-brand-row{flex:1 1 520px}
-}
-@media (max-width:900px){
-  .wp-footer{flex-wrap:wrap}
-  .wp-footer-brand-row{flex-wrap:wrap;justify-content:flex-start;gap:18px 28px;flex:1 1 100%}
-}
-@media (max-width:560px){
-  .wp-footer{flex-direction:column;align-items:flex-start;gap:22px}
-  .wp-footer-brand-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px;width:100%}
-  .wp-footer-brand{justify-content:flex-start}
-}
-
-/* ---------- Footer: compact Well Portfolio row (27 Dec 2026) ---------- */
-.wp-footer.wp-footer-compact{flex-wrap:wrap;align-items:center;gap:22px;padding:28px 0}
-.wp-footer-compact .wp-footer-portfolio img{height:64px;width:auto}
-.wp-footer-compact .wp-footer-about{margin:0}
-@media (max-width:560px){
-  .wp-footer.wp-footer-compact{flex-direction:row;align-items:center;gap:18px;padding:24px 0}
-  .wp-footer-compact .wp-footer-portfolio img{height:56px}
-}
 
 /* ---------- Approach: heading left, text right, five stages full width (27 Dec 2026) ---------- */
 .approach-grid{display:grid;grid-template-columns:1fr;grid-template-areas:"intro" "stages";gap:44px;align-items:start}

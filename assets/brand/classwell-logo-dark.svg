@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 64" width="280" height="64" fill="none" role="img" aria-label="Classwell">
-  <circle cx="32" cy="32" r="27" fill="#FFFBF7" stroke="#E85E31" stroke-width="2.5"/>
-  <circle cx="32" cy="32" r="21.8" stroke="#FAD9C6" stroke-width="1.15"/>
-  <path d="M19.5 25C23 23.4 28 23.4 32 25.8C36 23.4 41 23.4 44.5 25V40.8C41 39.2 36 39.2 32 41.6C28 39.2 23 39.2 19.5 40.8V25Z" stroke="#E85E31" stroke-width="2.4" stroke-linejoin="round"/>
-  <path d="M32 25.8V41.6" stroke="#E85E31" stroke-width="2.2" stroke-linecap="round"/>
-  <circle cx="32" cy="19.2" r="2.4" fill="#FF6738"/>
-  <text x="72" y="38" font-family="Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="27" font-weight="700" letter-spacing="-0.035em" fill="#FFFBF7">Classwell</text>
-  <text x="73" y="53" font-family="Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.14em" fill="#FF926B">UK EDUCATION COMPLIANCE</text>
-</svg>

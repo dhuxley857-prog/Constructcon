@@ -6,7 +6,7 @@
   var form = document.getElementById('login-form');
   var loginError = document.getElementById('login-error');
   var state = { data: null, tab: 'overall', editing: null };
-  var TABS = ['overall', 'constructcon', 'fernwell', 'rightswell', 'classwell', 'hearthwell'];
+  var TABS = ['overall', 'constructcon'];
   var STATUSES = ['Enquiry', 'Quoted', 'In progress', 'Completed', 'Cancelled'];
 
   var gbp = new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP' });
@@ -87,28 +87,20 @@
 
   function renderOverall() {
     var d = state.data, o = d.overall;
-    var anyBrand = o.brandsConnected > 0;
-    var anyIncome = o.consultancyPaidGbp > 0 || o.brandSalesGbp > 0;
-    var html = '<div class="dash-grid k4">' +
-      kpi('Total income received', anyIncome ? gbp.format(o.totalIncomeGbp) : 'No income recorded yet', anyIncome ? 'Consultancy income paid plus brand sales recorded' : '', !anyIncome) +
+    var anyIncome = o.consultancyPaidGbp > 0;
+    var html = '<div class="dash-grid k3">' +
+      kpi('Total income received', anyIncome ? gbp.format(o.totalIncomeGbp) : 'No income recorded yet', anyIncome ? 'Consultancy income paid' : '', !anyIncome) +
       kpi('Construct Con Direct income paid', o.consultancyPaidGbp > 0 ? gbp.format(o.consultancyPaidGbp) : 'None recorded yet', o.consultancyInvoicedGbp > 0 ? gbp.format(o.consultancyInvoicedGbp) + ' invoiced' : '', !(o.consultancyPaidGbp > 0)) +
-      kpi('Brand sales recorded', anyBrand ? gbp.format(o.brandSalesGbp) : 'No brand connected', anyBrand ? num.format(o.brandSalesUnits) + ' items across ' + o.brandsConnected + ' of ' + o.brandsTotal + ' brands' : '', !(anyBrand && o.brandSalesGbp > 0)) +
-      kpi('Website visits, all sites', o.siteVisitsTotal > 0 ? num.format(o.siteVisitsTotal) : 'No visits recorded yet', num.format(o.constructConVisits30Days + o.brandVisits30Days) + ' in the last 30 days', !(o.siteVisitsTotal > 0)) +
+      kpi('Website visits', o.siteVisitsTotal > 0 ? num.format(o.siteVisitsTotal) : 'No visits recorded yet', num.format(o.constructConVisits30Days) + ' in the last 30 days', !(o.siteVisitsTotal > 0)) +
       '</div>';
-    html += '<div class="dash-section"><h2>By business</h2><div class="dash-table-wrap"><table class="dash-table"><thead><tr><th>Business</th><th>Status</th><th class="num">Visits, all time</th><th class="num">Visits, last 30 days</th><th class="num">Income recorded</th></tr></thead><tbody>';
+    html += '<div class="dash-section"><h2>Construct Con</h2><div class="dash-table-wrap"><table class="dash-table"><thead><tr><th>Business</th><th>Status</th><th class="num">Visits, all time</th><th class="num">Visits, last 30 days</th><th class="num">Income recorded</th></tr></thead><tbody>';
     var a = d.constructCon.analytics, js = d.constructCon.jobSummary;
     html += '<tr><td>Construct Con Direct</td><td><span class="dash-status' + (a.storeConnected ? ' ok' : '') + '">' + (a.storeConnected ? 'Connected' : 'Storage not connected') + '</span></td><td class="num">' + (a.storeConnected && a.totalVisits ? num.format(a.totalVisits) : 'None') + '</td><td class="num">' + (a.storeConnected && a.last30Days ? num.format(a.last30Days) : 'None') + '</td><td class="num">' + (js.paidGbp ? gbp.format(js.paidGbp) : 'None') + '</td></tr>';
-    d.brands.forEach(function (b) {
-      html += '<tr><td>' + esc(b.name) + '</td><td><span class="dash-status' + (b.connected ? ' ok' : '') + '">' + esc(b.connected ? 'Connected' : (b.configured ? 'Unavailable' : 'Not connected')) + '</span></td>' +
-        '<td class="num">' + (b.connected && b.analytics.totalVisits ? num.format(b.analytics.totalVisits) : 'None') + '</td>' +
-        '<td class="num">' + (b.connected && b.analytics.last30Days ? num.format(b.analytics.last30Days) : 'None') + '</td>' +
-        '<td class="num">' + (b.connected && b.sales.grossGbp ? gbp.format(b.sales.grossGbp) : 'None') + '</td></tr>';
-    });
-    html += '</tbody></table></div><p class="dash-note" style="margin-top:12px">Income recorded is consultancy income marked as paid for Construct Con Direct, and sales recorded in each brand\'s own Owner dashboard. A dash means there is no figure to show.</p></div>';
+    html += '</tbody></table></div><p class="dash-note" style="margin-top:12px">Income recorded is consultancy income marked as paid for Construct Con Direct.</p></div>';
     html += '<div class="dash-grid k3">' +
       (function(){ var q = d.constructCon.enquiries || []; var n = q.filter(function (x) { return x.status !== 'Read'; }).length; return kpi('Contact us enquiries', q.length ? num.format(q.length) : 'None received yet', q.length ? n + ' new' : '', !q.length); })() +
       kpi('Consultancy jobs', js.count ? num.format(js.count) : 'None recorded yet', js.outstandingGbp ? gbp.format(js.outstandingGbp) + ' invoiced and unpaid' : '', !js.count) +
-      kpi('Brand dashboards connected', o.brandsConnected + ' of ' + o.brandsTotal) + '</div>';
+      kpi('Enquiry clicks', o.enquiryClicks > 0 ? num.format(o.enquiryClicks) : 'None recorded yet', '', !(o.enquiryClicks > 0)) + '</div>';
     return html;
   }
 
@@ -167,41 +159,12 @@
     return html;
   }
 
-  function renderBrand(id) {
-    var b = state.data.brands.filter(function (x) { return x.id === id; })[0];
-    if (!b) return empty('No data.');
-    var html = '<div class="dash-brand-head"><h2>' + esc(b.name) + '</h2><span class="dash-status' + (b.connected ? ' ok' : '') + '">' + esc(b.connected ? 'Connected to the ' + b.name + ' Owner dashboard' : (b.configured ? 'Unavailable' : 'Not connected')) + '</span></div>';
-    if (!b.connected) {
-      return html + empty(b.configured ? (b.error || 'The brand dashboard could not be read.') + '. No figures are shown.' : 'The ' + b.name + ' Owner dashboard is not connected yet. Once its address and Owner sign-in are added to the hosting settings, its visits and sales will appear here.');
-    }
-    if (b.sourceConnected === false) html += '<p class="dash-note">The ' + esc(b.name) + ' dashboard reported that its own storage is not connected.</p>';
-    html += '<div class="dash-grid k4">' +
-      kpi('Sales recorded', b.sales.grossGbp ? gbp.format(b.sales.grossGbp) : 'None recorded yet', b.sales.entries ? b.sales.entries + (b.sales.entries === 1 ? ' entry' : ' entries') : '', !b.sales.grossGbp) +
-      kpi('Items sold', b.sales.units ? num.format(b.sales.units) : 'None recorded yet', '', !b.sales.units) +
-      kpi('Visits, last 30 days', b.analytics.last30Days ? num.format(b.analytics.last30Days) : 'None recorded yet', '', !b.analytics.last30Days) +
-      kpi('Visits, all time', b.analytics.totalVisits ? num.format(b.analytics.totalVisits) : 'None recorded yet', '', !b.analytics.totalVisits) + '</div>';
-    html += '<div class="dash-section"><h2>Sales by channel</h2>' + listTable(b.sales.bySite, [
-      { label: 'Channel', get: function (r) { return r.site; } },
-      { label: 'Entries', num: true, get: function (r) { return num.format(r.orders); } },
-      { label: 'Items', num: true, get: function (r) { return num.format(r.units); } },
-      { label: 'Gross', num: true, get: function (r) { return gbp.format(r.grossGbp); } }], 'No sales recorded yet.') + '</div>';
-    html += '<div class="dash-section"><h2>Recent sales</h2>' + listTable(b.sales.recent, [
-      { label: 'Date', get: function (r) { return fmtDate(r.date); } },
-      { label: 'Channel', get: function (r) { return r.site; } },
-      { label: 'Item', get: function (r) { return r.itemTitle; } },
-      { label: 'Qty', num: true, get: function (r) { return num.format(r.quantity); } },
-      { label: 'Gross', num: true, get: function (r) { return gbp.format(r.grossGbp); } }], 'No sales recorded yet.') + '</div>';
-    if (b.leads != null) html += '<div class="dash-grid k3">' + kpi('Free guide subscribers', b.leads ? num.format(b.leads) : 'None recorded yet', '', !b.leads) + '</div>';
-    html += analyticsBlock(Object.assign({ storeConnected: true }, b.analytics), b.site + ' visits');
-    return html;
-  }
-
   function render() {
     if (!state.data) return;
     document.querySelectorAll('.dash-tabs button').forEach(function (btn) { btn.setAttribute('aria-selected', btn.dataset.tab === state.tab ? 'true' : 'false'); });
     if (state.tab === 'overall') panels.innerHTML = renderOverall();
     else if (state.tab === 'constructcon') panels.innerHTML = renderDirect();
-    else panels.innerHTML = renderBrand(state.tab);
+    else panels.innerHTML = renderOverall();
     if (location.hash.slice(1) !== state.tab) history.replaceState(null, '', '#' + state.tab);
   }
 
