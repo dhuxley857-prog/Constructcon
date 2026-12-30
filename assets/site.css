@@ -594,3 +594,45 @@ h2.big{font-size:clamp(36px,4.6vw,64px)}
 }
 /* Footer column headings were navy on navy (rule targeted .footer, footer class is site-footer); show them in gold. */
 .site-footer h4{color:var(--gold);font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;margin:0 0 18px;line-height:1.3}
+
+/* ---------- Working with: six gold logos in a continuous carousel ---------- */
+.client-logo-buckland img{height:32px}
+.client-logo-lvl img{height:35px}
+@media (max-width:900px){
+ .client-logo-buckland img{height:27px}
+ .client-logo-lvl img{height:29px}
+}
+@media (prefers-reduced-motion:no-preference){
+ .clients .clients-viewport{
+  --client-gap:64px;flex:1 1 0;min-width:0;overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 20px,#000 calc(100% - 20px),transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 20px,#000 calc(100% - 20px),transparent)
+ }
+ .clients .clients-track{display:flex;align-items:center;width:max-content;animation:clients-scroll 36s linear infinite;will-change:transform}
+ .clients .clients-track>.client-logos{display:flex;flex:0 0 auto;flex-wrap:nowrap;align-items:center;justify-content:flex-start;gap:0;width:max-content;margin:0;padding:0}
+ .clients .clients-track .client-logo{flex:0 0 auto;margin:0;padding:0 var(--client-gap) 0 0;grid-column:auto}
+ .clients .clients-track .client-logo img{max-width:none}
+ .clients .clients-viewport:hover .clients-track{animation-play-state:paused}
+ @media (max-width:900px){
+  .clients .clients-viewport{--client-gap:40px;flex:0 0 auto;width:100%}
+  .clients .clients-track{animation-duration:30s}
+  .clients .clients-viewport{
+   -webkit-mask-image:linear-gradient(90deg,transparent,#000 12px,#000 calc(100% - 12px),transparent);
+   mask-image:linear-gradient(90deg,transparent,#000 12px,#000 calc(100% - 12px),transparent)
+  }
+ }
+}
+@keyframes clients-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){
+ .clients .wrap{justify-content:center}
+ .clients .clients-title{text-align:center}
+ .clients .clients-viewport{flex:1 1 0;min-width:0;overflow:visible}
+ .clients .clients-track{display:block;width:100%;animation:none;transform:none}
+ .clients .clients-track>.client-logos{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:26px 40px;width:100%;margin:0;padding:0}
+ .clients .clients-track>.client-logos-clone{display:none}
+ .clients .clients-track .client-logo{grid-column:auto;max-width:100%}
+ @media (max-width:900px){
+  .clients .clients-viewport{flex:0 0 auto;width:100%}
+  .clients .clients-track>.client-logos{gap:30px 28px}
+ }
+}
