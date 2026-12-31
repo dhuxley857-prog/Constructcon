@@ -2,27 +2,75 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
   "redirects": [
-    { "source": "/well-portfolio", "destination": "/", "permanent": true },
-    { "source": "/well-portfolio.html", "destination": "/", "permanent": true }
+    {
+      "source": "/well-portfolio",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/well-portfolio.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/valuation",
+      "destination": "/hub",
+      "permanent": true
+    },
+    {
+      "source": "/valuation/",
+      "destination": "/hub/",
+      "permanent": true
+    },
+    {
+      "source": "/valuation/:path*",
+      "destination": "/hub/:path*",
+      "permanent": true
+    }
   ],
   "rewrites": [
-    { "source": "/dashboard", "destination": "/dashboard/index.html" },
-    { "source": "/valuation", "destination": "https://valuation-app-3h0.pages.dev/valuation/" },
-    { "source": "/valuation/:path*", "destination": "https://valuation-app-3h0.pages.dev/valuation/:path*" }
+    {
+      "source": "/dashboard",
+      "destination": "/dashboard/index.html"
+    },
+    {
+      "source": "/hub",
+      "destination": "https://valuation-app-3h0.pages.dev/hub/"
+    },
+    {
+      "source": "/hub/",
+      "destination": "https://valuation-app-3h0.pages.dev/hub/"
+    },
+    {
+      "source": "/hub/:path*",
+      "destination": "https://valuation-app-3h0.pages.dev/hub/:path*"
+    }
   ],
   "headers": [
     {
       "source": "/dashboard",
       "headers": [
-        { "key": "X-Robots-Tag", "value": "noindex, nofollow" },
-        { "key": "Cache-Control", "value": "no-store" }
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
       ]
     },
     {
       "source": "/api/(.*)",
       "headers": [
-        { "key": "X-Robots-Tag", "value": "noindex, nofollow" },
-        { "key": "Cache-Control", "value": "no-store" }
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
       ]
     }
   ]
