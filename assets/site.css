@@ -53,6 +53,8 @@ p{margin:0 0 1em}
 .nav a:hover,.nav a[aria-current="page"]{border-bottom-color:var(--gold)}
 .nav .nav-cta{border:1.5px solid var(--gold);border-radius:999px;padding:11px 24px;color:var(--gold);font-weight:500}
 .nav .nav-cta:hover{background:rgba(194,164,107,.14);border-color:var(--gold)}
+.nav .nav-login{color:var(--gold);font-weight:500;display:inline-flex;align-items:center;gap:7px}
+.nav .nav-login:before{content:"";width:12px;height:12px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Cpath d=%27M7 10V7a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V11a1 1 0 0 1 1-1h1zm2 0h6V7a3 3 0 0 0-6 0v3z%27/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Cpath d=%27M7 10V7a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V11a1 1 0 0 1 1-1h1zm2 0h6V7a3 3 0 0 0-6 0v3z%27/%3E%3C/svg%3E") center/contain no-repeat}
 .menu-btn{display:none;background:none;border:0;width:46px;height:46px;padding:0;cursor:pointer;position:relative}
 .menu-btn span,.menu-btn:before,.menu-btn:after{content:"";position:absolute;left:9px;right:9px;height:2.5px;background:var(--on-dark);border-radius:2px;transition:transform .2s,opacity .2s}
 .menu-btn span{top:22px}
@@ -636,3 +638,7 @@ h2.big{font-size:clamp(36px,4.6vw,64px)}
   .clients .clients-track>.client-logos{gap:30px 28px}
  }
 }
+.app-btn{display:inline-flex;align-items:center;gap:12px;margin-top:26px;padding:12px 20px 12px 14px;border:1.5px solid var(--gold);border-radius:14px;color:#F5F0E6;font-weight:600;line-height:1.2;text-decoration:none}
+.app-btn small{display:block;font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.app-btn:hover{background:rgba(194,164,107,.14)}
+.app-btn-icon{width:34px;height:34px;flex:none;border-radius:8px;background:var(--gold);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Cpath d=%27M7 1h10a2 2 0 0 1 2 2v18a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2zm0 3v14h10V4H7zm5 15.5a1 1 0 1 0 0 2 1 1 0 0 0 0-2zM12 6v6.6l2.3-2.3 1.4 1.4L12 15.4l-3.7-3.7 1.4-1.4 2.3 2.3V6h0z%27/%3E%3C/svg%3E") center/26px no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Cpath d=%27M7 1h10a2 2 0 0 1 2 2v18a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2zm0 3v14h10V4H7zm5 15.5a1 1 0 1 0 0 2 1 1 0 0 0 0-2zM12 6v6.6l2.3-2.3 1.4 1.4L12 15.4l-3.7-3.7 1.4-1.4 2.3 2.3V6h0z%27/%3E%3C/svg%3E") center/26px no-repeat}
