@@ -5,7 +5,11 @@
     { "source": "/well-portfolio", "destination": "/", "permanent": true },
     { "source": "/well-portfolio.html", "destination": "/", "permanent": true }
   ],
-  "rewrites": [{ "source": "/dashboard", "destination": "/dashboard/index.html" }],
+  "rewrites": [
+    { "source": "/dashboard", "destination": "/dashboard/index.html" },
+    { "source": "/valuation", "destination": "https://valuation-app-3h0.pages.dev/valuation/" },
+    { "source": "/valuation/:path*", "destination": "https://valuation-app-3h0.pages.dev/valuation/:path*" }
+  ],
   "headers": [
     {
       "source": "/dashboard",
